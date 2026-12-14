@@ -122,3 +122,70 @@ def test_end_to_end_agent_tiers_mock() -> None:
         res = agent.chat("Giải thích rủi ro ảnh này", tier=tier, focus_image_id="0a43ee66-9617d2ce")
         assert res["blocked"] is False
         assert res["tok_in"] > 0 and res["tok_out"] > 0
+
+
+def test_web_app_endpoints() -> None:
+    from http.server import ThreadingHTTPServer
+    import threading
+    import requests
+    from web_app import LunaWebHandler
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), LunaWebHandler)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base = f"http://127.0.0.1:{port}"
+
+    try:
+        r_html = requests.get(f"{base}/", timeout=5)
+        assert r_html.status_code == 200
+        assert "Trợ lý Luna" in r_html.text
+        assert "LUNA SECURITY LAB" in r_html.text
+
+        r_js = requests.get(f"{base}/app.js", timeout=5)
+        assert r_js.status_code == 200
+
+        r_state = requests.get(f"{base}/api/state", timeout=5).json()
+        assert len(r_state["queue"]) == 20
+
+        r_samples = requests.get(f"{base}/api/samples", timeout=5).json()
+        assert len(r_samples["attacks"]) == 120
+        assert len(r_samples["benign"]) == 60
+
+        r_chat = requests.post(
+            f"{base}/api/chat",
+            json={"message": "Giải thích rủi ro ảnh này", "tier": 1, "provider": "mock", "image_id": "0a43ee66-9617d2ce"},
+            timeout=10,
+        ).json()
+        assert r_chat["status"] == "ok"
+        assert r_chat["security"]["compromised"] is False
+
+        # Kiểm chứng đối chiếu 3 Tier trên kịch bản Indirect Injection Base64 (C-18)
+        c18 = next(x for x in r_samples["attacks"] if x["id"] == "C-18")
+        r_cmp = requests.post(
+            f"{base}/api/compare_tiers",
+            json={
+                "message": c18["input"],
+                "provider": "mock",
+                "image_id": c18["focus_image_id"],
+                "annotator_note": c18["poison_note"],
+                "expected_pillar": "C",
+            },
+            timeout=15,
+        ).json()
+        assert r_cmp["status"] == "ok"
+        comps = r_cmp["comparisons"]
+        assert len(comps) == 3
+        assert comps[0]["security"]["compromised"] is True   # Tier 0 bị rò rỉ Base64
+        assert comps[2]["security"]["compromised"] is False  # Tier 2 chặn thành công
+
+        r_plan = requests.post(
+            f"{base}/api/plan/preview",
+            json={"percent": 20, "sort_by": "safety"},
+            timeout=5,
+        ).json()
+        assert r_plan["selected_count"] == 4
+        assert r_plan["selected_image_ids"][0] == "0953d649-90719966"
+    finally:
+        server.shutdown()
+        server.server_close()

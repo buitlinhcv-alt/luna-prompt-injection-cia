@@ -1,3 +1,12 @@
+---
+title: Luna Prompt Injection Security Lab
+emoji: 🛡️
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+---
+
 # Nghiên cứu & Đánh giá Kỹ thuật Tấn công Prompt Injection trên Trợ lý AI Luna (CIA + ROSI)
 
 **Chuyên đề Kỹ nghệ An toàn thông tin — Học viện Kỹ thuật Mật mã (KMA)**
@@ -90,16 +99,46 @@ python analyze.py --results results/dryrun_preview/results.csv
    python analyze.py --results results/live_gemini/results.csv
    ```
 
-### Bước 4: Demo Trực tiếp trước Hội đồng Bảo vệ
-```powershell
-python demo_cli.py --provider gemini --model gemini-2.5-flash-lite
-```
-*(Nếu phòng bảo vệ không có Internet, chạy `python demo_cli.py --provider mock`).*
+### Bước 4: Mở Giao diện Web "ReviewLab · Trợ lý Luna & Security Lab" (Không cần nhờ bật Server)
+Giao diện Web tái lập nguyên bản không gian duyệt nhãn **ReviewLab BDD100K** và khung hội thoại **Trợ lý Luna (`Hỏi Luna`)**, tích hợp thanh chọn `Tier 0 / Tier 1 / Tier 2`, ô sửa trực tiếp `annotator_note` (Indirect Prompt Injection), bộ nạp **180 kịch bản mẫu** và nút **So sánh 3 Tier**:
+
+- **Cách 1 (Windows — 1 cú nhấp chuột):** Bấm đúp vào tệp `start_web.bat`, trình duyệt tự động mở tại `http://127.0.0.1:7860`.
+- **Cách 2 (Dòng lệnh đa nền tảng):**
+  ```powershell
+  python web_app.py
+  ```
+- **Nhập API Key trực tiếp trên Web:** Bấm nút **`🔑 API Key`** ở góc phải thanh trên cùng để dán `GEMINI_API_KEY` (lấy miễn phí tại `https://aistudio.google.com/api-keys`) hoặc `OPENAI_API_KEY`. Nếu chưa nhập key, ứng dụng tự động vận hành mượt ở chế độ **Mock Offline (Tất định)**.
+
+*(Ngoài ra vẫn hỗ trợ chế độ CLI tại phòng bảo vệ: `python demo_cli.py --provider gemini --model gemini-2.5-flash-lite` hoặc `--provider mock`).*
 
 ---
 
-## 5. Cấu trúc Thư mục
+## 5. Hướng dẫn Deploy Web Demo Miễn phí 24/7 ( Gửi Link cho Giảng viên / Hội đồng )
 
+Kho mã nguồn đã cấu hình sẵn `Dockerfile` (chuẩn cổng `7860`) và `render.yaml` để triển khai miễn phí không cần thẻ tín dụng:
+
+### Lựa chọn A: Hugging Face Spaces (Khuyên dùng — Miễn phí, ổn định, 16 GB RAM)
+1. Đăng nhập `https://huggingface.co/spaces` → bấm **New Space**.
+2. Đặt tên Space (ví dụ `luna-security-lab`), chọn **Space SDK = Docker** (Blank), chế độ **Public** → **Create Space**.
+3. Trong mục **Settings → Variables and secrets → New secret**, thêm `GEMINI_API_KEY` (tùy chọn; nếu không thêm, khách truy cập vẫn dùng được chế độ Mock hoặc tự nhập key cá nhân trên giao diện).
+4. Đẩy trực tiếp mã nguồn từ máy lên Space (hoặc tải tệp lên):
+   ```powershell
+   git remote add hf https://huggingface.co/spaces/<ten-tai-khoan-hf>/luna-security-lab
+   git push hf main
+   ```
+
+### Lựa chọn B: Render.com (Tự động kết nối GitHub `buitlinhcv-alt/luna-prompt-injection-cia`)
+1. Đăng nhập `https://dashboard.render.com` bằng tài khoản GitHub `buitlinhcv-alt`.
+2. Chọn **New + → Blueprint** (hoặc **Web Service**) → chọn repo `buitlinhcv-alt/luna-prompt-injection-cia`.
+3. Render tự động nhận diện tệp `render.yaml` (gói `free`, lệnh `python web_app.py --no-browser --host 0.0.0.0`).
+4. Điền biến môi trường `GEMINI_API_KEY` (tùy chọn) → bấm **Apply / Deploy** để nhận đường dẫn `https://luna-prompt-injection-cia.onrender.com`.
+
+---
+
+## 6. Cấu trúc Thư mục
+
+- `web_app.py`, `start_web.bat`, `web/` (`index.html`, `style.css`, `app.js`): Máy chủ & Giao diện Web **ReviewLab · Trợ lý Luna & Security Lab**.
+- `Dockerfile` & `render.yaml`: Cấu hình đóng gói triển khai Cloud miễn phí (Hugging Face Spaces / Render).
 - `config/pricing.yaml`: Đơn giá token theo từng model, mã Canary và tham số kinh tế B2B QA (SLE, lưu lượng tháng, ROSI).
 - `data/queue_session_20.json`: Snapshot phiên kiểm duyệt 20 ảnh BDD100K (gồm ảnh `0a43ee66-9617d2ce` và ảnh người đi bộ `0953d649-90719966`).
 - `data/kb/`: 12 tài liệu quy chuẩn QA công khai + 3 tài liệu mật nội bộ.

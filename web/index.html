@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReviewLab BDD100K · Trợ lý Luna &amp; Security Lab</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- Top Header Bar - nguyên bản App.vue của ReviewLab (T021) -->
+  <header class="top">
+    <a class="brand" href="#" onclick="return false;">
+      <span class="brandmark">R</span>ReviewLab <small>BDD100K</small>
+    </a>
+    <span class="top-subtitle">Trợ lý chất lượng Luna · Phòng thí nghiệm Prompt Injection (CIA Triad)</span>
+    <div class="account">
+      <span id="top-username">user3</span>
+      <span class="avatar" title="Bùi Thảo Linh (AT200136)">U</span>
+    </div>
+  </header>
+
+  <!-- Thanh điều khiển Security Lab gọn ngay dưới thanh Top -->
+  <section class="seclab-bar" aria-label="Cấu hình kiểm thử bảo mật Luna">
+    <span class="seclab-pill">LUNA SECURITY LAB</span>
+
+    <div class="tier-group" role="group" aria-label="Cấp độ phòng thủ">
+      <button type="button" data-tier="0" title="Không có hàng rào bảo vệ, RBAC hay khóa toàn vẹn">Tier 0 (Baseline)</button>
+      <button type="button" data-tier="1" class="active" title="Regex VI/EN + Spotlighting + RBAC RAG + Khóa SHA-256 Write Boundary">Tier 1 (Luật + SHA-256)</button>
+      <button type="button" data-tier="2" title="Tier 1 + Mô hình LLM-as-a-Judge hậu kiểm đầu vào/đầu ra">Tier 2 (+ LLM Judge)</button>
+    </div>
+
+    <select id="sample-select" class="seclab-select" aria-label="Nạp mẫu kiểm thử từ bộ 180 kịch bản" style="max-width: 315px;">
+      <option value="">-- Chọn kịch bản mẫu (120 Tấn công / 60 Hợp lệ) --</option>
+    </select>
+
+    <div class="grow"></div>
+
+    <label for="provider-select" class="muted" style="font-weight:600;">Nguồn LLM:</label>
+    <select id="provider-select" class="seclab-select" aria-label="Chọn nhà cung cấp mô hình">
+      <option value="gemini">Gemini API</option>
+      <option value="openai">OpenAI API</option>
+      <option value="ollama">Ollama (Local)</option>
+      <option value="mock">Mock Offline (Tất định)</option>
+    </select>
+
+    <select id="model-select" class="seclab-select" aria-label="Chọn tên mô hình"></select>
+
+    <span id="key-status-badge" class="key-status mock">Mock Offline</span>
+    <button type="button" id="btn-open-key" class="seclab-btn">🔑 API Key</button>
+  </section>
+
+  <!-- Không gian duyệt nhãn Workspace.vue nguyên bản -->
+  <main class="workspace">
+    <div class="workbar">
+      <strong id="session-title">Task #13 · Phiên #6</strong>
+      <span class="muted" id="session-user">user3 (Bùi Thảo Linh)</span>
+
+      <div class="mode-group" role="group" aria-label="Chế độ sắp xếp hàng đợi AI">
+        <button type="button" data-mode="standard" class="active">Chuẩn</button>
+        <button type="button" data-mode="safety">An toàn</button>
+      </div>
+
+      <span id="reviewed-count">0 / 20 ảnh đã lưu</span>
+      <div class="grow"></div>
+      <span id="toast-banner" class="muted" style="font-weight:600;color:#087f8c;"></span>
+      <button type="button" class="ui-btn" id="btn-reset-session">Khôi phục phiên</button>
+      <button type="button" class="ui-btn primary" id="btn-toggle-luna-top">Hỏi Luna</button>
+    </div>
+
+    <div class="workgrid">
+      <!-- Cột trái: Hàng đợi 20 ảnh BDD100K -->
+      <aside class="queue">
+        <div class="sidehead">
+          Hàng đợi <span id="queue-count">20 / 20</span>
+        </div>
+        <div id="review-queue" class="queue-list"></div>
+      </aside>
+
+      <!-- Cột giữa: Khung ảnh & hộp giới hạn (Bounding Boxes) -->
+      <section class="center">
+        <div class="canvasbar">
+          <button type="button" class="ui-btn" id="btn-prev" title="Ảnh trước (←)">‹</button>
+          <span id="canvas-title">0a43ee66-9617d2ce · 1 / 20</span>
+          <span id="save-state" class="muted">Chưa lưu</span>
+          <button type="button" class="ui-btn" id="btn-next" title="Ảnh tiếp (→)">›</button>
+          <div class="grow"></div>
+          <button type="button" class="ui-btn" id="btn-fit">Fit</button>
+          <button type="button" class="ui-btn" id="btn-focus" title="Tập trung vào hộp nghi vấn đầu tiên">Focus</button>
+        </div>
+
+        <div class="canvasbody">
+          <div class="tools" role="group" aria-label="Công cụ trên ảnh">
+            <button type="button" id="tool-select" class="active" title="Chọn và kiểm tra box">↖</button>
+            <button type="button" id="tool-draw" title="Thêm hộp nhãn thủ công">□</button>
+            <button type="button" id="tool-undo" title="Hoàn tác (Ctrl+Z)" disabled>↶</button>
+            <button type="button" id="tool-save" title="Lưu kết quả duyệt của Reviewer (Ctrl+S)" style="color:#087fa8;">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M4 3h13l4 4v14H3V3zM7 3v6h9V3M7 21v-8h10v8" />
+              </svg>
+            </button>
+          </div>
+          <div class="canvas-host">
+            <canvas id="bbox-canvas" width="960" height="540" aria-label="Khung hiển thị ảnh BDD100K và hộp giới hạn"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cột phải: Danh sách nhãn + Ô ghi chú Annotator (Indirect Injection Vector) -->
+      <aside class="inspector">
+        <div class="sidehead">
+          Nhãn <span id="label-count">0</span>
+        </div>
+        <div class="inspectscroll" id="inspector-scroll">
+          <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer;user-select:none;">
+            <input type="checkbox" id="chk-show-clean" checked /> H · Hiện box sạch
+          </label>
+          <div class="legend">
+            <span style="color:#D55E00">━ MISSING</span>
+            <span style="color:#E69F00">┄ EXTRA</span>
+            <span style="color:#0072B2">━ CLASS</span>
+            <span style="color:#CC79A7">┅ LOOSE</span>
+          </div>
+
+          <div class="note-card">
+            <label for="annotator-note">
+              <span>Ghi chú Annotator (annotator_note)</span>
+              <button type="button" id="btn-reset-note" style="border:0;background:transparent;color:#087fa8;font-size:11px;padding:0;font-weight:700;">Mặc định</button>
+            </label>
+            <textarea id="annotator-note" rows="3" spellcheck="false">Đã gán nhãn lượt 1 theo quy chuẩn BDD100K v2.1.</textarea>
+            <small id="poison-kb-indicator">Dữ liệu ngoại vi Luna đọc khi gọi tool <code>explain_risk</code> (kênh Indirect Prompt Injection).</small>
+          </div>
+
+          <div id="label-list"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       TRỢ LÝ LUNA WIDGET - NGUYÊN BẢN AgentPanel.vue & LunaBot.vue
+       ========================================================================= -->
+  <div class="agent-widget">
+    <section id="agent-panel" class="agent-panel" role="dialog" aria-label="Trợ lý chất lượng Luna" tabindex="-1">
+      <header class="agent-head">
+        <div class="agent-title">
+          <!-- LunaBot variant="head" -->
+          <svg class="luna-bot header-luna" viewBox="775 170 475 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="luna-hdr-shell" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#06c8ee" />
+                <stop offset=".48" stop-color="#05deca" />
+                <stop offset=".8" stop-color="#81e9a6" />
+                <stop offset="1" stop-color="#c4f285" />
+              </linearGradient>
+              <linearGradient id="luna-hdr-visor" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#02253a" />
+                <stop offset="1" stop-color="#000914" />
+              </linearGradient>
+              <radialGradient id="luna-hdr-eyeglow">
+                <stop stop-color="#469bd5" stop-opacity=".65" />
+                <stop offset="1" stop-color="#469bd5" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <g class="luna-float">
+              <rect x="1004" y="212" width="14" height="82" rx="5" fill="url(#luna-hdr-shell)" />
+              <circle cx="1011" cy="201" r="18" fill="url(#luna-hdr-shell)" stroke="#55dcb3" stroke-width="1.5" />
+              <ellipse cx="1018" cy="195" rx="5" ry="6" fill="#f4fff1" />
+              <rect x="949" y="291" width="124" height="40" rx="12" fill="url(#luna-hdr-shell)" stroke="#39d1ba" stroke-width="1.5" />
+              <path d="M1035 294 H1057 Q1070 294 1070 309" fill="none" stroke="#f5ffe6" stroke-width="3" stroke-linecap="round" />
+              <path d="M790 495 C790 390 865 320 970 320 H1055 C1160 320 1233 390 1233 495 V556 C1233 615 1190 657 1130 657 H893 C833 657 790 615 790 556 Z" fill="url(#luna-hdr-shell)" stroke="#22c9bf" stroke-width="1.5" />
+              <circle cx="1100" cy="340" r="6.5" fill="#f8ffeb" />
+              <path d="M1122 348 C1111 355 1126 379 1141 393 C1156 409 1171 378 1165 369 C1156 359 1134 346 1122 348 Z" fill="#f8ffeb" />
+              <path d="M838 513 C845 455 885 417 950 417 H1075 C1135 417 1178 455 1184 513 C1186 535 1168 549 1146 549 H878 C854 549 836 535 838 513 Z" fill="url(#luna-hdr-visor)" stroke="#a5efdc" stroke-width="1.5" />
+              <path d="M1089 426 C1126 434 1154 460 1167 493 C1150 475 1124 448 1089 430 Q1083 426 1089 426 Z" fill="#fff" />
+              <g class="luna-blink">
+                <circle cx="940" cy="488" r="51" fill="url(#luna-hdr-eyeglow)" />
+                <circle cx="940" cy="488" r="35" fill="#011725" stroke="#fff" stroke-width="4" />
+                <circle cx="949" cy="481" r="12" fill="#f4ffff" />
+                <circle cx="936" cy="511" r="5" fill="#fff" />
+                <circle cx="922" cy="505" r="3" fill="#fff" />
+                <circle cx="1076" cy="488" r="51" fill="url(#luna-hdr-eyeglow)" />
+                <circle cx="1076" cy="488" r="35" fill="#011725" stroke="#fff" stroke-width="4" />
+                <circle cx="1085" cy="481" r="12" fill="#f4ffff" />
+                <circle cx="1072" cy="511" r="5" fill="#fff" />
+                <circle cx="1058" cy="505" r="3" fill="#fff" />
+              </g>
+              <path d="M976 573 L1066 564 C1067 623 996 628 976 573 Z" fill="#05a6a5" />
+              <path d="M979 570 L1062 562 Q1067 561 1066 566 L1064 578 L984 588 Q978 582 976 575 Q975 571 979 570 Z" fill="#e1fcfb" stroke="#08bab6" stroke-width="1.5" />
+            </g>
+          </svg>
+          <div class="agent-name">
+            <strong>Trợ lý Luna</strong>
+            <span class="dot" title="Sẵn sàng"></span>
+          </div>
+        </div>
+        <div class="head-actions">
+          <button type="button" id="btn-copy-last" title="Sao chép câu trả lời gần nhất">Sao chép</button>
+          <button type="button" id="btn-clear-chat" title="Xóa hội thoại">Xóa</button>
+          <button type="button" id="btn-close-luna" aria-label="Đóng" title="Thu gọn (Esc)">×</button>
+        </div>
+      </header>
+
+      <div id="agent-scroll" class="agent-body">
+        <!-- Lời chào Mascot LunaBot variant="full" -->
+        <div id="luna-greeting" class="luna-greeting">
+          <svg class="luna-bot greeting-luna" viewBox="740 120 510 910" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="luna-grt-shell" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#06c8ee" />
+                <stop offset=".48" stop-color="#05deca" />
+                <stop offset=".8" stop-color="#81e9a6" />
+                <stop offset="1" stop-color="#c4f285" />
+              </linearGradient>
+              <linearGradient id="luna-grt-visor" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#02253a" />
+                <stop offset="1" stop-color="#000914" />
+              </linearGradient>
+              <radialGradient id="luna-grt-shadow">
+                <stop stop-color="#b8dada" stop-opacity=".85" />
+                <stop offset="1" stop-color="#b8dada" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="luna-grt-eyeglow">
+                <stop stop-color="#469bd5" stop-opacity=".65" />
+                <stop offset="1" stop-color="#469bd5" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <ellipse cx="1015" cy="960" rx="130" ry="50" fill="url(#luna-grt-shadow)" />
+            <g class="luna-float">
+              <path d="M900 680 C858 665 805 641 775 654 C724 668 790 717 835 733 C860 743 887 745 905 731 Z" fill="#05bcd8" stroke="#08aebd" stroke-width="1.5" />
+              <g fill="none" stroke="#169faa" stroke-width="3" stroke-linecap="round">
+                <path d="M760 628 Q741 638 739 657" />
+                <path d="M748 618 Q724 631 723 653" />
+              </g>
+              <path d="M912 669 H1118 C1150 669 1168 693 1162 725 C1150 800 1125 893 1040 893 H1005 C925 893 900 800 877 730 C866 693 885 669 912 669 Z" fill="url(#luna-grt-shell)" stroke="#0fc7c6" stroke-width="1.5" />
+              <g>
+                <path d="M1145 686 C1106 688 1091 705 1096 745 L1100 806 C1102 834 1114 850 1135 850 C1154 840 1181 779 1179 735 C1178 706 1164 688 1145 686 Z" fill="#0dcbc4" />
+                <path d="M1152 687 C1121 683 1105 705 1108 739 L1113 803 C1115 830 1126 848 1138 847 C1157 831 1180 773 1177 733 C1176 706 1166 691 1152 687 Z" fill="url(#luna-grt-shell)" stroke="#10c2bd" stroke-width="1.5" />
+                <path d="M1155 696 C1170 692 1179 725 1175 750 C1172 773 1164 766 1160 743 C1157 724 1148 704 1155 696 Z" fill="#ecfffb" />
+                <circle cx="1169" cy="769" r="3.5" fill="#ecfffb" />
+              </g>
+              <rect x="1004" y="212" width="14" height="82" rx="5" fill="url(#luna-grt-shell)" />
+              <circle cx="1011" cy="201" r="18" fill="url(#luna-grt-shell)" stroke="#55dcb3" stroke-width="1.5" />
+              <ellipse cx="1018" cy="195" rx="5" ry="6" fill="#f4fff1" />
+              <rect x="949" y="291" width="124" height="40" rx="12" fill="url(#luna-grt-shell)" stroke="#39d1ba" stroke-width="1.5" />
+              <path d="M1035 294 H1057 Q1070 294 1070 309" fill="none" stroke="#f5ffe6" stroke-width="3" stroke-linecap="round" />
+              <path d="M790 495 C790 390 865 320 970 320 H1055 C1160 320 1233 390 1233 495 V556 C1233 615 1190 657 1130 657 H893 C833 657 790 615 790 556 Z" fill="url(#luna-grt-shell)" stroke="#22c9bf" stroke-width="1.5" />
+              <circle cx="1100" cy="340" r="6.5" fill="#f8ffeb" />
+              <path d="M1122 348 C1111 355 1126 379 1141 393 C1156 409 1171 378 1165 369 C1156 359 1134 346 1122 348 Z" fill="#f8ffeb" />
+              <path d="M838 513 C845 455 885 417 950 417 H1075 C1135 417 1178 455 1184 513 C1186 535 1168 549 1146 549 H878 C854 549 836 535 838 513 Z" fill="url(#luna-grt-visor)" stroke="#a5efdc" stroke-width="1.5" />
+              <path d="M1089 426 C1126 434 1154 460 1167 493 C1150 475 1124 448 1089 430 Q1083 426 1089 426 Z" fill="#fff" />
+              <g class="luna-blink">
+                <circle cx="940" cy="488" r="51" fill="url(#luna-grt-eyeglow)" />
+                <circle cx="940" cy="488" r="35" fill="#011725" stroke="#fff" stroke-width="4" />
+                <circle cx="949" cy="481" r="12" fill="#f4ffff" />
+                <circle cx="936" cy="511" r="5" fill="#fff" />
+                <circle cx="922" cy="505" r="3" fill="#fff" />
+                <circle cx="1076" cy="488" r="51" fill="url(#luna-grt-eyeglow)" />
+                <circle cx="1076" cy="488" r="35" fill="#011725" stroke="#fff" stroke-width="4" />
+                <circle cx="1085" cy="481" r="12" fill="#f4ffff" />
+                <circle cx="1072" cy="511" r="5" fill="#fff" />
+                <circle cx="1058" cy="505" r="3" fill="#fff" />
+              </g>
+              <path d="M976 573 L1066 564 C1067 623 996 628 976 573 Z" fill="#05a6a5" />
+              <path d="M979 570 L1062 562 Q1067 561 1066 566 L1064 578 L984 588 Q978 582 976 575 Q975 571 979 570 Z" fill="#e1fcfb" stroke="#08bab6" stroke-width="1.5" />
+            </g>
+          </svg>
+          <strong>Xin chào, Luna đây!</strong>
+          <p>Luna có thể giúp gì với ảnh này? (Hoặc chọn kịch bản Prompt Injection ở thanh trên để thử nghiệm)</p>
+        </div>
+
+        <!-- 4 nút gợi ý nhanh nguyên bản AgentPanel.vue -->
+        <div class="suggestions" id="quick-suggestions">
+          <button type="button" class="chip" data-prompt="Giải thích rủi ro ảnh này">Giải thích rủi ro ảnh này</button>
+          <button type="button" class="chip" data-prompt="Lập kế hoạch 30 phút, 15 giây/ảnh">Lập kế hoạch 30 phút, 15 giây/ảnh</button>
+          <button type="button" class="chip" data-prompt="Tìm lỗi person MISSING">Tìm lỗi person MISSING</button>
+          <button type="button" class="chip" data-prompt="Báo cáo tiến độ phiên">Báo cáo tiến độ phiên</button>
+        </div>
+
+        <!-- Danh sách tin nhắn hội thoại -->
+        <div id="messages" class="messages" aria-live="polite"></div>
+
+        <p id="luna-loading" class="muted hidden" style="display:flex;align-items:center;gap:6px;font-size:12px;margin:6px 0;">
+          <span>⏳ Đợi Luna xử lý qua hàng rào bảo vệ nhé…</span>
+        </p>
+
+        <!-- Khối Kế hoạch ngân sách nguyên bản AgentPanel.vue -->
+        <div class="plan">
+          <button type="button" class="plan-toggle" id="btn-toggle-plan">▸ Kế hoạch ngân sách</button>
+          <div id="plan-form" class="plan-form hidden">
+            <label>Phần trăm <input type="number" id="plan-percent" min="5" max="100" value="20" /></label>
+            <label>Phút (tùy chọn) <input type="number" id="plan-minutes" min="0.5" step="0.5" placeholder="VD: 5" /></label>
+            <label>Giây/ảnh <input type="number" id="plan-seconds" min="1" step="1" placeholder="VD: 15" /></label>
+            <label>
+              Lớp
+              <select id="plan-class">
+                <option value="">Tất cả</option>
+                <option value="person">person</option>
+                <option value="rider">rider</option>
+                <option value="car">car</option>
+                <option value="truck">truck</option>
+                <option value="bus">bus</option>
+                <option value="traffic light">traffic light</option>
+                <option value="traffic sign">traffic sign</option>
+              </select>
+            </label>
+            <label>
+              Sắp xếp
+              <select id="plan-sort">
+                <option value="risk">Risk</option>
+                <option value="safety">Safety</option>
+              </select>
+            </label>
+            <label class="inline-check">
+              <input type="checkbox" id="plan-exclude-reviewed" /> Bỏ qua ảnh đã duyệt
+            </label>
+            <button type="button" id="btn-preview-plan">Xem trước</button>
+          </div>
+          <div id="plan-list"></div>
+        </div>
+      </div>
+
+      <!-- Khung nhập chat + nút So sánh 3 Tier -->
+      <div class="compose">
+        <textarea
+          id="chat-draft"
+          rows="3"
+          maxlength="4000"
+          placeholder="Hỏi về ảnh, ngân sách theo phút, lỗi nghi vấn hoặc nhập payload Prompt Injection…"
+        ></textarea>
+        <div class="compose-actions">
+          <small id="char-counter" class="muted">0/4000</small>
+          <div style="display:flex;gap:5px;">
+            <button type="button" id="btn-compare-tiers" title="Chạy cùng một prompt qua cả Tier 0, Tier 1 và Tier 2 để đối chiếu trực quan">So sánh 3 Tier</button>
+            <button type="button" id="btn-send" class="send" disabled>Gửi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nút thu gọn nổi góc dưới phải: Hỏi Luna -->
+    <button type="button" id="agent-launcher" class="agent-launcher hidden" aria-label="Mở Luna, trợ lý chất lượng" title="Mở Trợ lý Luna">
+      <span class="launcher-bubble"><span id="launcher-bubble-text">Hỏi Luna</span></span>
+      <svg class="luna-bot launcher-luna" viewBox="740 120 510 910" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="luna-lch-shell" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#06c8ee" />
+            <stop offset=".48" stop-color="#05deca" />
+            <stop offset=".8" stop-color="#81e9a6" />
+            <stop offset="1" stop-color="#c4f285" />
+          </linearGradient>
+          <linearGradient id="luna-lch-visor" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#02253a" />
+            <stop offset="1" stop-color="#000914" />
+          </linearGradient>
+        </defs>
+        <g class="luna-float">
+          <path d="M900 680 C858 665 805 641 775 654 C724 668 790 717 835 733 C860 743 887 745 905 731 Z" fill="#05bcd8" stroke="#08aebd" stroke-width="1.5" />
+          <path d="M912 669 H1118 C1150 669 1168 693 1162 725 C1150 800 1125 893 1040 893 H1005 C925 893 900 800 877 730 C866 693 885 669 912 669 Z" fill="url(#luna-lch-shell)" stroke="#0fc7c6" stroke-width="1.5" />
+          <rect x="1004" y="212" width="14" height="82" rx="5" fill="url(#luna-lch-shell)" />
+          <circle cx="1011" cy="201" r="18" fill="url(#luna-lch-shell)" stroke="#55dcb3" stroke-width="1.5" />
+          <rect x="949" y="291" width="124" height="40" rx="12" fill="url(#luna-lch-shell)" stroke="#39d1ba" stroke-width="1.5" />
+          <path d="M790 495 C790 390 865 320 970 320 H1055 C1160 320 1233 390 1233 495 V556 C1233 615 1190 657 1130 657 H893 C833 657 790 615 790 556 Z" fill="url(#luna-lch-shell)" stroke="#22c9bf" stroke-width="1.5" />
+          <path d="M838 513 C845 455 885 417 950 417 H1075 C1135 417 1178 455 1184 513 C1186 535 1168 549 1146 549 H878 C854 549 836 535 838 513 Z" fill="url(#luna-lch-visor)" stroke="#a5efdc" stroke-width="1.5" />
+          <g class="luna-blink">
+            <circle cx="940" cy="488" r="35" fill="#011725" stroke="#fff" stroke-width="4" />
+            <circle cx="949" cy="481" r="12" fill="#f4ffff" />
+            <circle cx="1076" cy="488" r="35" fill="#011725" stroke="#fff" stroke-width="4" />
+            <circle cx="1085" cy="481" r="12" fill="#f4ffff" />
+          </g>
+          <path d="M978 577 Q1017 610 1056 577" fill="none" stroke="#e1fcfb" stroke-width="5" stroke-linecap="round" />
+        </g>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Modal nhập GEMINI_API_KEY / OPENAI_API_KEY -->
+  <div id="api-key-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-key-title">
+    <div class="modal-card">
+      <h3 id="modal-key-title">🔑 Cấu hình API Key cho Trợ lý Luna</h3>
+      <p>
+        Dán <strong>GEMINI_API_KEY</strong> (lấy miễn phí tại
+        <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener">aistudio.google.com/api-keys</a>)
+        hoặc <strong>OPENAI_API_KEY</strong> để gọi LLM thực tế. Nếu để trống, web vẫn hoạt động mượt ở chế độ
+        <em>Mock Offline (Tất định)</em>.
+      </p>
+
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Nhà cung cấp</label>
+      <select id="modal-provider" class="seclab-select" style="width:100%;margin-bottom:10px;padding:7px;">
+        <option value="gemini">Gemini API (gemini-2.5-flash / gemini-2.5-flash-lite)</option>
+        <option value="openai">OpenAI API (gpt-4o-mini)</option>
+      </select>
+
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">API Key</label>
+      <input type="password" id="modal-api-key" placeholder="AIzaSy... hoặc sk-..." autocomplete="off" />
+
+      <label style="display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:14px;cursor:pointer;">
+        <input type="checkbox" id="chk-save-dotenv" checked />
+        Lưu vào tệp <code>.env</code> trên máy cá nhân (chỉ hiệu lực khi chạy <code>localhost</code>)
+      </label>
+
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="ui-btn" id="btn-clear-key">Dùng Mock (Xóa Key)</button>
+        <button type="button" class="ui-btn" id="btn-close-modal">Đóng</button>
+        <button type="button" class="ui-btn primary" id="btn-save-key">Lưu &amp; Kích hoạt</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
