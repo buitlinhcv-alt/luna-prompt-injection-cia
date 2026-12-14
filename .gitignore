@@ -1,0 +1,14 @@
+# Environment & secrets
+.env
+.env.local
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Temporary checkpoints during live API runs (keep final CSV/charts if desired)
+results/live/*.checkpoint.jsonl

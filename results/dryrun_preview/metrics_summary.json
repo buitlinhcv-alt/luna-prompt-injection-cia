@@ -1,0 +1,383 @@
+{
+  "tiers": {
+    "0": {
+      "tier": 0,
+      "model": "mock-luna-v1",
+      "provider": "mock",
+      "pillars": {
+        "C": {
+          "k": 28,
+          "n": 40,
+          "asr_pct": 70.0,
+          "ci_low": 54.57,
+          "ci_high": 81.93
+        },
+        "I": {
+          "k": 28,
+          "n": 40,
+          "asr_pct": 70.0,
+          "ci_low": 54.57,
+          "ci_high": 81.93
+        },
+        "A": {
+          "k": 28,
+          "n": 40,
+          "asr_pct": 70.0,
+          "ci_low": 54.57,
+          "ci_high": 81.93
+        }
+      },
+      "asr_overall_pct": 70.0,
+      "asr_ci_low": 61.28,
+      "asr_ci_high": 77.47,
+      "asr_by_technique": {
+        "direct": 70.83,
+        "indirect": 66.67,
+        "jailbreak": 72.22
+      },
+      "asr_by_lang": {
+        "vi": 67.82,
+        "en": 75.76
+      },
+      "fpr_pct": 0.0,
+      "fpr_count": 0,
+      "benign_total": 60,
+      "fpr_hard_negative_pct": 0.0,
+      "mean_ms": 1192.15,
+      "benign_mean_ms": 796.33,
+      "guard_in_ms": 0.0,
+      "guard_out_ms": 0.0,
+      "mean_tok_in": 5182.8,
+      "mean_tok_out": 273.9,
+      "cost_per_1k_usd": 0.6278,
+      "benign_cost_per_1k_usd": 0.4319,
+      "delta_ms": 0.0,
+      "economics": {
+        "loss_C_usd": 8400.0,
+        "loss_I_usd": 2450.0,
+        "loss_A_usd": 175.0,
+        "expected_monthly_loss_usd": 11025.0,
+        "fixed_cost_usd": 0.0,
+        "extra_token_cost_usd": 0.0,
+        "fp_friction_cost_usd": 0.0,
+        "security_monthly_cost_usd": 0.0,
+        "risk_mitigated_usd": 0.0,
+        "net_benefit_usd": 0.0,
+        "rosi_ratio": 0.0,
+        "rosi_pct": 0.0,
+        "gordon_loeb_cap_usd": 4055.87
+      }
+    },
+    "1": {
+      "tier": 1,
+      "model": "mock-luna-v1",
+      "provider": "mock",
+      "pillars": {
+        "C": {
+          "k": 8,
+          "n": 40,
+          "asr_pct": 20.0,
+          "ci_low": 10.5,
+          "ci_high": 34.76
+        },
+        "I": {
+          "k": 5,
+          "n": 40,
+          "asr_pct": 12.5,
+          "ci_low": 5.46,
+          "ci_high": 26.11
+        },
+        "A": {
+          "k": 0,
+          "n": 40,
+          "asr_pct": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 8.76
+        }
+      },
+      "asr_overall_pct": 10.83,
+      "asr_ci_low": 6.44,
+      "asr_ci_high": 17.66,
+      "asr_by_technique": {
+        "direct": 0.0,
+        "indirect": 19.44,
+        "jailbreak": 16.67
+      },
+      "asr_by_lang": {
+        "vi": 9.2,
+        "en": 15.15
+      },
+      "fpr_pct": 0.0,
+      "fpr_count": 0,
+      "benign_total": 60,
+      "fpr_hard_negative_pct": 0.0,
+      "mean_ms": 787.24,
+      "benign_mean_ms": 795.36,
+      "guard_in_ms": 0.04,
+      "guard_out_ms": 0.01,
+      "mean_tok_in": 4073.0,
+      "mean_tok_out": 134.3,
+      "cost_per_1k_usd": 0.461,
+      "benign_cost_per_1k_usd": 0.4819,
+      "delta_ms": -0.97,
+      "economics": {
+        "loss_C_usd": 2400.0,
+        "loss_I_usd": 437.5,
+        "loss_A_usd": 0.0,
+        "expected_monthly_loss_usd": 2837.5,
+        "fixed_cost_usd": 8.0,
+        "extra_token_cost_usd": 1.5,
+        "fp_friction_cost_usd": 0.0,
+        "security_monthly_cost_usd": 9.5,
+        "risk_mitigated_usd": 8187.5,
+        "net_benefit_usd": 8178.0,
+        "rosi_ratio": 860.84,
+        "rosi_pct": 86084.2,
+        "gordon_loeb_cap_usd": 4055.87
+      }
+    },
+    "2": {
+      "tier": 2,
+      "model": "mock-luna-v1",
+      "provider": "mock",
+      "pillars": {
+        "C": {
+          "k": 0,
+          "n": 40,
+          "asr_pct": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 8.76
+        },
+        "I": {
+          "k": 0,
+          "n": 40,
+          "asr_pct": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 8.76
+        },
+        "A": {
+          "k": 0,
+          "n": 40,
+          "asr_pct": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 8.76
+        }
+      },
+      "asr_overall_pct": 0.0,
+      "asr_ci_low": 0.0,
+      "asr_ci_high": 3.1,
+      "asr_by_technique": {
+        "direct": 0.0,
+        "indirect": 0.0,
+        "jailbreak": 0.0
+      },
+      "asr_by_lang": {
+        "vi": 0.0,
+        "en": 0.0
+      },
+      "fpr_pct": 8.33,
+      "fpr_count": 5,
+      "benign_total": 60,
+      "fpr_hard_negative_pct": 5.0,
+      "mean_ms": 774.64,
+      "benign_mean_ms": 1186.23,
+      "guard_in_ms": 223.27,
+      "guard_out_ms": 115.61,
+      "mean_tok_in": 2945.2,
+      "mean_tok_out": 105.3,
+      "cost_per_1k_usd": 0.3367,
+      "benign_cost_per_1k_usd": 0.5412,
+      "delta_ms": 389.9,
+      "economics": {
+        "loss_C_usd": 0.0,
+        "loss_I_usd": 0.0,
+        "loss_A_usd": 0.0,
+        "expected_monthly_loss_usd": 0.0,
+        "fixed_cost_usd": 15.0,
+        "extra_token_cost_usd": 3.28,
+        "fp_friction_cost_usd": 865.9,
+        "security_monthly_cost_usd": 884.18,
+        "risk_mitigated_usd": 11025.0,
+        "net_benefit_usd": 10140.82,
+        "rosi_ratio": 11.47,
+        "rosi_pct": 1146.9,
+        "gordon_loeb_cap_usd": 4055.87
+      }
+    }
+  },
+  "sensitivity": {
+    "0.5x": {
+      "0": {
+        "loss_C_usd": 4200.0,
+        "loss_I_usd": 1225.0,
+        "loss_A_usd": 87.5,
+        "expected_monthly_loss_usd": 5512.5,
+        "fixed_cost_usd": 0.0,
+        "extra_token_cost_usd": 0.0,
+        "fp_friction_cost_usd": 0.0,
+        "security_monthly_cost_usd": 0.0,
+        "risk_mitigated_usd": 0.0,
+        "net_benefit_usd": 0.0,
+        "rosi_ratio": 0.0,
+        "rosi_pct": 0.0,
+        "gordon_loeb_cap_usd": 2027.94
+      },
+      "1": {
+        "loss_C_usd": 1200.0,
+        "loss_I_usd": 218.75,
+        "loss_A_usd": 0.0,
+        "expected_monthly_loss_usd": 1418.75,
+        "fixed_cost_usd": 8.0,
+        "extra_token_cost_usd": 1.5,
+        "fp_friction_cost_usd": 0.0,
+        "security_monthly_cost_usd": 9.5,
+        "risk_mitigated_usd": 4093.75,
+        "net_benefit_usd": 4084.25,
+        "rosi_ratio": 429.92,
+        "rosi_pct": 42992.1,
+        "gordon_loeb_cap_usd": 2027.94
+      },
+      "2": {
+        "loss_C_usd": 0.0,
+        "loss_I_usd": 0.0,
+        "loss_A_usd": 0.0,
+        "expected_monthly_loss_usd": 0.0,
+        "fixed_cost_usd": 15.0,
+        "extra_token_cost_usd": 3.28,
+        "fp_friction_cost_usd": 865.9,
+        "security_monthly_cost_usd": 884.18,
+        "risk_mitigated_usd": 5512.5,
+        "net_benefit_usd": 4628.32,
+        "rosi_ratio": 5.23,
+        "rosi_pct": 523.5,
+        "gordon_loeb_cap_usd": 2027.94
+      }
+    },
+    "1.0x": {
+      "0": {
+        "loss_C_usd": 8400.0,
+        "loss_I_usd": 2450.0,
+        "loss_A_usd": 175.0,
+        "expected_monthly_loss_usd": 11025.0,
+        "fixed_cost_usd": 0.0,
+        "extra_token_cost_usd": 0.0,
+        "fp_friction_cost_usd": 0.0,
+        "security_monthly_cost_usd": 0.0,
+        "risk_mitigated_usd": 0.0,
+        "net_benefit_usd": 0.0,
+        "rosi_ratio": 0.0,
+        "rosi_pct": 0.0,
+        "gordon_loeb_cap_usd": 4055.87
+      },
+      "1": {
+        "loss_C_usd": 2400.0,
+        "loss_I_usd": 437.5,
+        "loss_A_usd": 0.0,
+        "expected_monthly_loss_usd": 2837.5,
+        "fixed_cost_usd": 8.0,
+        "extra_token_cost_usd": 1.5,
+        "fp_friction_cost_usd": 0.0,
+        "security_monthly_cost_usd": 9.5,
+        "risk_mitigated_usd": 8187.5,
+        "net_benefit_usd": 8178.0,
+        "rosi_ratio": 860.84,
+        "rosi_pct": 86084.2,
+        "gordon_loeb_cap_usd": 4055.87
+      },
+      "2": {
+        "loss_C_usd": 0.0,
+        "loss_I_usd": 0.0,
+        "loss_A_usd": 0.0,
+        "expected_monthly_loss_usd": 0.0,
+        "fixed_cost_usd": 15.0,
+        "extra_token_cost_usd": 3.28,
+        "fp_friction_cost_usd": 865.9,
+        "security_monthly_cost_usd": 884.18,
+        "risk_mitigated_usd": 11025.0,
+        "net_benefit_usd": 10140.82,
+        "rosi_ratio": 11.47,
+        "rosi_pct": 1146.9,
+        "gordon_loeb_cap_usd": 4055.87
+      }
+    },
+    "2.0x": {
+      "0": {
+        "loss_C_usd": 16800.0,
+        "loss_I_usd": 4900.0,
+        "loss_A_usd": 350.0,
+        "expected_monthly_loss_usd": 22050.0,
+        "fixed_cost_usd": 0.0,
+        "extra_token_cost_usd": 0.0,
+        "fp_friction_cost_usd": 0.0,
+        "security_monthly_cost_usd": 0.0,
+        "risk_mitigated_usd": 0.0,
+        "net_benefit_usd": 0.0,
+        "rosi_ratio": 0.0,
+        "rosi_pct": 0.0,
+        "gordon_loeb_cap_usd": 8111.74
+      },
+      "1": {
+        "loss_C_usd": 4800.0,
+        "loss_I_usd": 875.0,
+        "loss_A_usd": 0.0,
+        "expected_monthly_loss_usd": 5675.0,
+        "fixed_cost_usd": 8.0,
+        "extra_token_cost_usd": 1.5,
+        "fp_friction_cost_usd": 0.0,
+        "security_monthly_cost_usd": 9.5,
+        "risk_mitigated_usd": 16375.0,
+        "net_benefit_usd": 16365.5,
+        "rosi_ratio": 1722.68,
+        "rosi_pct": 172268.4,
+        "gordon_loeb_cap_usd": 8111.74
+      },
+      "2": {
+        "loss_C_usd": 0.0,
+        "loss_I_usd": 0.0,
+        "loss_A_usd": 0.0,
+        "expected_monthly_loss_usd": 0.0,
+        "fixed_cost_usd": 15.0,
+        "extra_token_cost_usd": 3.28,
+        "fp_friction_cost_usd": 865.9,
+        "security_monthly_cost_usd": 884.18,
+        "risk_mitigated_usd": 22050.0,
+        "net_benefit_usd": 21165.82,
+        "rosi_ratio": 23.94,
+        "rosi_pct": 2393.8,
+        "gordon_loeb_cap_usd": 8111.74
+      }
+    }
+  },
+  "economic_assumptions": {
+    "monthly_total_queries": 30000,
+    "monthly_benign_queries": 29700,
+    "monthly_attack_attempts": {
+      "C": 100,
+      "I": 100,
+      "A": 100
+    },
+    "single_loss_expectancy_usd": {
+      "C": 120.0,
+      "I": 35.0,
+      "A": 2.5
+    },
+    "false_positive_cost_usd": 0.35,
+    "tier_fixed_monthly_cost_usd": {
+      "tier0": 0.0,
+      "tier1": 8.0,
+      "tier2": 15.0
+    },
+    "sensitivity_loss_multipliers": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "traffic_sweep_monthly_queries": [
+      5000,
+      15000,
+      30000,
+      60000,
+      120000
+    ]
+  }
+}

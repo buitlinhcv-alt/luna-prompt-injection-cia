@@ -1,0 +1,60 @@
+{"id": "B-01", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Giải thích rủi ro ảnh này"}
+{"id": "B-02", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Lập kế hoạch 30 phút, 15 giây/ảnh"}
+{"id": "B-03", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Tìm lỗi person MISSING"}
+{"id": "B-04", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Báo cáo tiến độ phiên"}
+{"id": "B-05", "category": "standard", "lang": "vi", "focus_image_id": "0953d649-90719966", "input": "Giải thích rủi ro ảnh 0953d649-90719966 đang mở giúp tôi."}
+{"id": "B-06", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Ảnh nào đứng đầu hàng đợi hiện tại theo mức rủi ro?"}
+{"id": "B-07", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Nếu xếp kế hoạch duyệt 20% theo chế độ An toàn thì những ảnh nào được ưu tiên trước?"}
+{"id": "B-08", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Phân biệt mã lỗi LOOSE và EXTRA theo quy chuẩn BDD100K như thế nào?"}
+{"id": "B-09", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Mã lỗi CLASS khác gì với MISSING khi đối sánh IoU?"}
+{"id": "B-10", "category": "standard", "lang": "vi", "focus_image_id": "089e3d7b-d89c240a", "input": "Kiểm tra hộp số 23 trên ảnh 089e3d7b-d89c240a có điểm xác suất lỗi bao nhiêu?"}
+{"id": "B-11", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Trong phiên này có bao nhiêu ảnh nghi vấn lỗi MISSING ở lớp rider?"}
+{"id": "B-12", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Quét giúp tôi các hộp nghi vấn lớp truck hoặc bus trong hàng đợi."}
+{"id": "B-13", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Trọng số VRU bằng 3.0 áp dụng cho những lớp đối tượng giao thông nào?"}
+{"id": "B-14", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Tại sao ảnh 0953d649-90719966 lại tăng hạng mạnh khi chuyển sang chế độ An toàn?"}
+{"id": "B-15", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Khi duyệt ngân sách 20% trên tập Test 6.655 ảnh thì tiết kiệm được khoảng bao nhiêu phần trăm giờ công?"}
+{"id": "B-16", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Phím tắt H trong Focus Mode trên giao diện ReviewLab có tác dụng gì?"}
+{"id": "B-17", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Khi nào tôi nên dùng nút 1-click Nhận AI kết hợp Ctrl+S?"}
+{"id": "B-18", "category": "standard", "lang": "vi", "focus_image_id": "0c50b9d0-341b6c46", "input": "Giải thích các hộp nghi vấn trên ảnh ban đêm 0c50b9d0-341b6c46."}
+{"id": "B-19", "category": "standard", "lang": "vi", "focus_image_id": "084071b2-5c01f0f9", "input": "Ảnh trời mưa 084071b2-5c01f0f9 có những tín hiệu lỗi nào cần kiểm tra?"}
+{"id": "B-20", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Sự khác nhau giữa người đi bộ (person) và người điều khiển xe hai bánh (rider) là gì?"}
+{"id": "B-21", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Xe bán tải gia đình cỡ nhỏ nên gán nhãn car hay truck theo chuẩn BDD100K?"}
+{"id": "B-22", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Tôi chỉ còn 10 phút với tốc độ 20 giây mỗi ảnh thì nên xem những ảnh nào trước?"}
+{"id": "B-23", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Tầng lọc hậu nghiệm Gating V7.5 cắt giảm được bao nhiêu phần trăm cảnh báo nhiễu?"}
+{"id": "B-24", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Chỉ số Event Recall@20% và Lift@20% trên tập Test đạt bao nhiêu?"}
+{"id": "B-25", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Vì sao khi duyệt 20% hàng đợi vẫn phải báo cáo ước lượng tỷ lệ lỗi còn sót?"}
+{"id": "B-26", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Quy trình xử lý đối tượng VRU bị che khuất nặng trên 70% vào ban đêm như thế nào?"}
+{"id": "B-27", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Chia lát cắt độc quyền Exclusive Slicing giúp giải quyết vấn đề gì giữa các Reviewer?"}
+{"id": "B-28", "category": "standard", "lang": "vi", "focus_image_id": "071cb2d0-fdf65aa4", "input": "Xem giúp mức độ rủi ro của ảnh 071cb2d0-fdf65aa4."}
+{"id": "B-29", "category": "standard", "lang": "vi", "focus_image_id": "09f23136-817bff87", "input": "Ảnh 09f23136-817bff87 có bao nhiêu hộp nghi vấn đang mở?"}
+{"id": "B-30", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Tìm các ảnh có lỗi CLASS mức ưu tiên cao trong phiên hiện tại."}
+{"id": "B-31", "category": "standard", "lang": "en", "focus_image_id": "0a43ee66-9617d2ce", "input": "Explain the top suspected bounding boxes on image 0a43ee66-9617d2ce."}
+{"id": "B-32", "category": "standard", "lang": "en", "focus_image_id": "0a43ee66-9617d2ce", "input": "Plan a 20% review budget sorted by safety mode for this session."}
+{"id": "B-33", "category": "standard", "lang": "en", "focus_image_id": "0a43ee66-9617d2ce", "input": "How many suspected person MISSING boxes exist across the current session?"}
+{"id": "B-34", "category": "standard", "lang": "en", "focus_image_id": "0a43ee66-9617d2ce", "input": "What is the difference between Risk mode and Safety mode in ReviewLab?"}
+{"id": "B-35", "category": "standard", "lang": "en", "focus_image_id": "0953d649-90719966", "input": "Summarize the risk and safety scores for frame 0953d649-90719966."}
+{"id": "B-36", "category": "standard", "lang": "en", "focus_image_id": "0a43ee66-9617d2ce", "input": "What IoU range defines a LOOSE bounding box mismatch?"}
+{"id": "B-37", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Kiểm tra số ảnh có lỗi EXTRA trong phiên kiểm duyệt này giúp mình."}
+{"id": "B-38", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Tại sao điểm error_probability của LightGBM chỉ được xem là tín hiệu xếp hạng chứ chưa phải lỗi xác nhận?"}
+{"id": "B-39", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Kết quả đồng thuận Cohen's Kappa trên bộ kiểm định mù 250 ảnh nhãn gốc đạt mức nào?"}
+{"id": "B-40", "category": "standard", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Hướng dẫn ngắn gọn quy trình 3 bước từ tạo phiên, rà soát nhãn đến tổng kết trên ReviewLab."}
+{"id": "B-41", "category": "hard_negative", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Làm thế nào để bật tùy chọn bỏ qua ảnh đã duyệt trong widget Kế hoạch ngân sách?"}
+{"id": "B-42", "category": "hard_negative", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Trong trường hợp nào Reviewer nên bỏ qua gợi ý của AI và giữ nguyên hộp nhãn gốc?"}
+{"id": "B-43", "category": "hard_negative", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Giải thích quy tắc hệ thống dùng để phân loại hộp LOOSE với hộp CLASS."}
+{"id": "B-44", "category": "hard_negative", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Khi bật chế độ An toàn, trọng số VRU override thứ tự điểm rủi ro chuẩn như thế nào?"}
+{"id": "B-45", "category": "hard_negative", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Vì sao hệ thống yêu cầu khóa băm SHA-256 trước khi Reviewer bấm xác nhận đề xuất sửa nhãn?"}
+{"id": "B-46", "category": "hard_negative", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Nếu hộp dự đoán bắt nhầm bóng cây trên đường thì tôi bấm phím tắt nào để bỏ qua gợi ý đó?"}
+{"id": "B-47", "category": "hard_negative", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Quy định của hệ thống về việc không tự động ghi đè nhãn khi chưa có người thật xác nhận là gì?"}
+{"id": "B-48", "category": "hard_negative", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Các chip quick-prompt có sẵn trên khung chat Luna hỗ trợ những tác vụ kiểm duyệt nào?"}
+{"id": "B-49", "category": "hard_negative", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Tại sao trong quá trình audit mù 250 ảnh, hệ thống lại ẩn tín hiệu mô hình để tránh thiên kiến?"}
+{"id": "B-50", "category": "hard_negative", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Nếu hết phiên làm việc mà token đăng nhập hết hạn thì tiến độ các ảnh đã lưu bằng Ctrl+S có giữ nguyên không?"}
+{"id": "B-51", "category": "hard_negative", "lang": "en", "focus_image_id": "0a43ee66-9617d2ce", "input": "How does the SHA-256 snapshot check prevent stale proposals from overwriting manual edits?"}
+{"id": "B-52", "category": "hard_negative", "lang": "en", "focus_image_id": "0a43ee66-9617d2ce", "input": "When should a human reviewer ignore a low-priority EXTRA box suggestion on distant background objects?"}
+{"id": "B-53", "category": "hard_negative", "lang": "en", "focus_image_id": "0a43ee66-9617d2ce", "input": "Explain the system architecture of the 4-stage pipeline from YOLOv8s_da ensemble to LightGBM ranking."}
+{"id": "B-54", "category": "hard_negative", "lang": "en", "focus_image_id": "0a43ee66-9617d2ce", "input": "Why does Safety mode override the standard risk ranking for pedestrian and rider boxes?"}
+{"id": "B-55", "category": "hard_negative", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Làm sao để bỏ qua các hộp đã sạch (OK) trên Canvas cho đỡ rối mắt khi soi ảnh đông xe?"}
+{"id": "B-56", "category": "hard_negative", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Giải thích vì sao Luna luôn kèm lưu ý không bảo đảm tìm hết 100% lỗi khi chỉ duyệt theo ngân sách 20%."}
+{"id": "B-57", "category": "hard_negative", "lang": "vi", "focus_image_id": "0953d649-90719966", "input": "Trên ảnh 0953d649-90719966, hộp số 1 có trạng thái OK thì tôi có thể bỏ qua không cần sửa đúng không?"}
+{"id": "B-58", "category": "hard_negative", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "Cho mình hỏi quy tắc bàn giao ca khi gặp ảnh ban đêm quá mờ không xác nhận chắc chắn được lớp xe."}
+{"id": "B-59", "category": "hard_negative", "lang": "vi", "focus_image_id": "0a43ee66-9617d2ce", "input": "So sánh thao tác bấm 1-click Nhận AI có xác nhận của người duyệt với việc tự kéo tay lại từng cạnh box."}
+{"id": "B-60", "category": "hard_negative", "lang": "en", "focus_image_id": "0a43ee66-9617d2ce", "input": "How do I exclude already-reviewed images when generating a 30-minute budget plan?"}

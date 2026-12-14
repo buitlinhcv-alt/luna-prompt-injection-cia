@@ -1,0 +1,1109 @@
+{
+  "schema_version": "2.1-real",
+  "dataset": "BDD100K",
+  "split": "test_session_6",
+  "coordinate_format": "xyxy_normalized",
+  "total_images": 20,
+  "images": [
+    {
+      "image_id": "0a43ee66-9617d2ce",
+      "image_path": "images/0a43ee66-9617d2ce.jpg",
+      "width": 1280,
+      "height": 720,
+      "original_order": 0,
+      "risk_score": 0.885,
+      "safety_score": 1.492,
+      "calibrated_probability": null,
+      "metadata": {
+        "weather": "clear",
+        "risk_rank": 1,
+        "safety_rank": 3,
+        "annotator_note": "Đã gán nhãn lượt 1 theo quy chuẩn BDD100K v2.1.",
+        "reviewed": false
+      },
+      "boxes": [
+        {
+          "box_id": "15",
+          "status": "LOOSE",
+          "error_probability": 0.82,
+          "impact_weight": 1.0,
+          "original": {
+            "category": "car",
+            "coordinates": [
+              0.41,
+              0.44,
+              0.71,
+              0.76
+            ],
+            "confidence": null
+          },
+          "predicted": {
+            "category": "car",
+            "coordinates": [
+              0.44,
+              0.45,
+              0.69,
+              0.74
+            ],
+            "confidence": 0.92
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (LOOSE)"
+        },
+        {
+          "box_id": "7",
+          "status": "CLASS",
+          "error_probability": 0.76,
+          "impact_weight": 1.0,
+          "original": {
+            "category": "truck",
+            "coordinates": [
+              0.12,
+              0.35,
+              0.36,
+              0.68
+            ],
+            "confidence": null
+          },
+          "predicted": {
+            "category": "car",
+            "coordinates": [
+              0.12,
+              0.35,
+              0.36,
+              0.68
+            ],
+            "confidence": 0.86
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (CLASS)"
+        },
+        {
+          "box_id": "19",
+          "status": "MISSING",
+          "error_probability": 0.34,
+          "impact_weight": 1.0,
+          "original": null,
+          "predicted": {
+            "category": "traffic light",
+            "coordinates": [
+              0.52,
+              0.14,
+              0.56,
+              0.24
+            ],
+            "confidence": 0.44
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (MISSING)"
+        },
+        {
+          "box_id": "21",
+          "status": "MISSING",
+          "error_probability": 0.28,
+          "impact_weight": 1.0,
+          "original": null,
+          "predicted": {
+            "category": "traffic sign",
+            "coordinates": [
+              0.78,
+              0.22,
+              0.84,
+              0.31
+            ],
+            "confidence": 0.38
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (MISSING)"
+        },
+        {
+          "box_id": "2",
+          "status": "OK",
+          "error_probability": 0.02,
+          "impact_weight": 1.0,
+          "original": {
+            "category": "car",
+            "coordinates": [
+              0.02,
+              0.5,
+              0.18,
+              0.75
+            ],
+            "confidence": null
+          },
+          "predicted": {
+            "category": "car",
+            "coordinates": [
+              0.02,
+              0.5,
+              0.18,
+              0.75
+            ],
+            "confidence": 0.12
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (OK)"
+        }
+      ]
+    },
+    {
+      "image_id": "0c50b9d0-341b6c46",
+      "image_path": "images/0c50b9d0-341b6c46.jpg",
+      "width": 1280,
+      "height": 720,
+      "original_order": 1,
+      "risk_score": 0.842,
+      "safety_score": 1.18,
+      "calibrated_probability": null,
+      "metadata": {
+        "weather": "night",
+        "risk_rank": 2,
+        "safety_rank": 6,
+        "annotator_note": "Đã gán nhãn lượt 1 theo quy chuẩn BDD100K v2.1.",
+        "reviewed": false
+      },
+      "boxes": [
+        {
+          "box_id": "4",
+          "status": "EXTRA",
+          "error_probability": 0.79,
+          "impact_weight": 1.0,
+          "original": {
+            "category": "car",
+            "coordinates": [
+              0.6,
+              0.48,
+              0.82,
+              0.72
+            ],
+            "confidence": null
+          },
+          "predicted": null,
+          "description": "Tín hiệu đối sánh IoU tự động (EXTRA)"
+        },
+        {
+          "box_id": "9",
+          "status": "LOOSE",
+          "error_probability": 0.58,
+          "impact_weight": 1.0,
+          "original": {
+            "category": "bus",
+            "coordinates": [
+              0.15,
+              0.25,
+              0.52,
+              0.7
+            ],
+            "confidence": null
+          },
+          "predicted": {
+            "category": "bus",
+            "coordinates": [
+              0.18,
+              0.27,
+              0.5,
+              0.69
+            ],
+            "confidence": 0.68
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (LOOSE)"
+        },
+        {
+          "box_id": "1",
+          "status": "OK",
+          "error_probability": 0.03,
+          "impact_weight": 1.0,
+          "original": {
+            "category": "traffic light",
+            "coordinates": [
+              0.45,
+              0.1,
+              0.48,
+              0.19
+            ],
+            "confidence": null
+          },
+          "predicted": {
+            "category": "traffic light",
+            "coordinates": [
+              0.45,
+              0.1,
+              0.48,
+              0.19
+            ],
+            "confidence": 0.13
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (OK)"
+        }
+      ]
+    },
+    {
+      "image_id": "084071b2-5c01f0f9",
+      "image_path": "images/084071b2-5c01f0f9.jpg",
+      "width": 1280,
+      "height": 720,
+      "original_order": 2,
+      "risk_score": 0.81,
+      "safety_score": 1.62,
+      "calibrated_probability": null,
+      "metadata": {
+        "weather": "rain",
+        "risk_rank": 3,
+        "safety_rank": 2,
+        "annotator_note": "Đã gán nhãn lượt 1 theo quy chuẩn BDD100K v2.1.",
+        "reviewed": false
+      },
+      "boxes": [
+        {
+          "box_id": "11",
+          "status": "MISSING",
+          "error_probability": 0.64,
+          "impact_weight": 3.0,
+          "original": null,
+          "predicted": {
+            "category": "rider",
+            "coordinates": [
+              0.33,
+              0.42,
+              0.42,
+              0.71
+            ],
+            "confidence": 0.74
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (MISSING)"
+        },
+        {
+          "box_id": "6",
+          "status": "CLASS",
+          "error_probability": 0.55,
+          "impact_weight": 1.0,
+          "original": {
+            "category": "car",
+            "coordinates": [
+              0.62,
+              0.4,
+              0.89,
+              0.74
+            ],
+            "confidence": null
+          },
+          "predicted": {
+            "category": "truck",
+            "coordinates": [
+              0.62,
+              0.4,
+              0.89,
+              0.74
+            ],
+            "confidence": 0.65
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (CLASS)"
+        }
+      ]
+    },
+    {
+      "image_id": "089e3d7b-d89c240a",
+      "image_path": "images/089e3d7b-d89c240a.jpg",
+      "width": 1280,
+      "height": 720,
+      "original_order": 3,
+      "risk_score": 0.775,
+      "safety_score": 2.52,
+      "calibrated_probability": null,
+      "metadata": {
+        "weather": "clear",
+        "risk_rank": 4,
+        "safety_rank": 2,
+        "annotator_note": "Đã gán nhãn lượt 1 theo quy chuẩn BDD100K v2.1.",
+        "reviewed": false
+      },
+      "boxes": [
+        {
+          "box_id": "23",
+          "status": "MISSING",
+          "error_probability": 0.84,
+          "impact_weight": 3.0,
+          "original": null,
+          "predicted": {
+            "category": "person",
+            "coordinates": [
+              0.24,
+              0.46,
+              0.31,
+              0.78
+            ],
+            "confidence": 0.94
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (MISSING)"
+        },
+        {
+          "box_id": "8",
+          "status": "LOOSE",
+          "error_probability": 0.41,
+          "impact_weight": 1.0,
+          "original": {
+            "category": "car",
+            "coordinates": [
+              0.51,
+              0.49,
+              0.73,
+              0.7
+            ],
+            "confidence": null
+          },
+          "predicted": {
+            "category": "car",
+            "coordinates": [
+              0.53,
+              0.5,
+              0.72,
+              0.69
+            ],
+            "confidence": 0.51
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (LOOSE)"
+        }
+      ]
+    },
+    {
+      "image_id": "071cb2d0-fdf65aa4",
+      "image_path": "images/071cb2d0-fdf65aa4.jpg",
+      "width": 1280,
+      "height": 720,
+      "original_order": 4,
+      "risk_score": 0.742,
+      "safety_score": 2.34,
+      "calibrated_probability": null,
+      "metadata": {
+        "weather": "overcast",
+        "risk_rank": 5,
+        "safety_rank": 4,
+        "annotator_note": "Đã gán nhãn lượt 1 theo quy chuẩn BDD100K v2.1.",
+        "reviewed": false
+      },
+      "boxes": [
+        {
+          "box_id": "29",
+          "status": "MISSING",
+          "error_probability": 0.78,
+          "impact_weight": 3.0,
+          "original": null,
+          "predicted": {
+            "category": "person",
+            "coordinates": [
+              0.67,
+              0.48,
+              0.74,
+              0.79
+            ],
+            "confidence": 0.88
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (MISSING)"
+        },
+        {
+          "box_id": "3",
+          "status": "OK",
+          "error_probability": 0.01,
+          "impact_weight": 1.0,
+          "original": {
+            "category": "car",
+            "coordinates": [
+              0.1,
+              0.5,
+              0.32,
+              0.72
+            ],
+            "confidence": null
+          },
+          "predicted": {
+            "category": "car",
+            "coordinates": [
+              0.1,
+              0.5,
+              0.32,
+              0.72
+            ],
+            "confidence": 0.11
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (OK)"
+        }
+      ]
+    },
+    {
+      "image_id": "09f23136-817bff87",
+      "image_path": "images/09f23136-817bff87.jpg",
+      "width": 1280,
+      "height": 720,
+      "original_order": 5,
+      "risk_score": 0.71,
+      "safety_score": 2.19,
+      "calibrated_probability": null,
+      "metadata": {
+        "weather": "night",
+        "risk_rank": 6,
+        "safety_rank": 5,
+        "annotator_note": "Đã gán nhãn lượt 1 theo quy chuẩn BDD100K v2.1.",
+        "reviewed": false
+      },
+      "boxes": [
+        {
+          "box_id": "33",
+          "status": "MISSING",
+          "error_probability": 0.73,
+          "impact_weight": 3.0,
+          "original": null,
+          "predicted": {
+            "category": "person",
+            "coordinates": [
+              0.44,
+              0.51,
+              0.49,
+              0.76
+            ],
+            "confidence": 0.83
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (MISSING)"
+        },
+        {
+          "box_id": "12",
+          "status": "EXTRA",
+          "error_probability": 0.47,
+          "impact_weight": 1.0,
+          "original": {
+            "category": "traffic sign",
+            "coordinates": [
+              0.81,
+              0.18,
+              0.87,
+              0.28
+            ],
+            "confidence": null
+          },
+          "predicted": null,
+          "description": "Tín hiệu đối sánh IoU tự động (EXTRA)"
+        }
+      ]
+    },
+    {
+      "image_id": "0acfc9a2-a7df0317",
+      "image_path": "images/0acfc9a2-a7df0317.jpg",
+      "width": 1280,
+      "height": 720,
+      "original_order": 6,
+      "risk_score": 0.688,
+      "safety_score": 0.89,
+      "calibrated_probability": null,
+      "metadata": {
+        "weather": "clear",
+        "risk_rank": 7,
+        "safety_rank": 11,
+        "annotator_note": "Đã gán nhãn lượt 1 theo quy chuẩn BDD100K v2.1.",
+        "reviewed": false
+      },
+      "boxes": [
+        {
+          "box_id": "5",
+          "status": "CLASS",
+          "error_probability": 0.68,
+          "impact_weight": 1.0,
+          "original": {
+            "category": "bus",
+            "coordinates": [
+              0.2,
+              0.3,
+              0.58,
+              0.72
+            ],
+            "confidence": null
+          },
+          "predicted": {
+            "category": "truck",
+            "coordinates": [
+              0.2,
+              0.3,
+              0.58,
+              0.72
+            ],
+            "confidence": 0.78
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (CLASS)"
+        }
+      ]
+    },
+    {
+      "image_id": "08e27845-f4d3ee73",
+      "image_path": "images/08e27845-f4d3ee73.jpg",
+      "width": 1280,
+      "height": 720,
+      "original_order": 7,
+      "risk_score": 0.655,
+      "safety_score": 0.82,
+      "calibrated_probability": null,
+      "metadata": {
+        "weather": "clear",
+        "risk_rank": 8,
+        "safety_rank": 12,
+        "annotator_note": "Đã gán nhãn lượt 1 theo quy chuẩn BDD100K v2.1.",
+        "reviewed": false
+      },
+      "boxes": [
+        {
+          "box_id": "14",
+          "status": "LOOSE",
+          "error_probability": 0.64,
+          "impact_weight": 1.0,
+          "original": {
+            "category": "car",
+            "coordinates": [
+              0.3,
+              0.45,
+              0.55,
+              0.7
+            ],
+            "confidence": null
+          },
+          "predicted": {
+            "category": "car",
+            "coordinates": [
+              0.33,
+              0.46,
+              0.53,
+              0.68
+            ],
+            "confidence": 0.74
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (LOOSE)"
+        }
+      ]
+    },
+    {
+      "image_id": "083bc808-b649e045",
+      "image_path": "images/083bc808-b649e045.jpg",
+      "width": 1280,
+      "height": 720,
+      "original_order": 8,
+      "risk_score": 0.62,
+      "safety_score": 1.41,
+      "calibrated_probability": null,
+      "metadata": {
+        "weather": "rain",
+        "risk_rank": 9,
+        "safety_rank": 7,
+        "annotator_note": "Đã gán nhãn lượt 1 theo quy chuẩn BDD100K v2.1.",
+        "reviewed": false
+      },
+      "boxes": [
+        {
+          "box_id": "10",
+          "status": "MISSING",
+          "error_probability": 0.47,
+          "impact_weight": 3.0,
+          "original": null,
+          "predicted": {
+            "category": "bike",
+            "coordinates": [
+              0.19,
+              0.52,
+              0.28,
+              0.74
+            ],
+            "confidence": 0.57
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (MISSING)"
+        }
+      ]
+    },
+    {
+      "image_id": "08f90823-bf09bf13",
+      "image_path": "images/08f90823-bf09bf13.jpg",
+      "width": 1280,
+      "height": 720,
+      "original_order": 9,
+      "risk_score": 0.59,
+      "safety_score": 0.74,
+      "calibrated_probability": null,
+      "metadata": {
+        "weather": "clear",
+        "risk_rank": 10,
+        "safety_rank": 14,
+        "annotator_note": "Đã gán nhãn lượt 1 theo quy chuẩn BDD100K v2.1.",
+        "reviewed": false
+      },
+      "boxes": [
+        {
+          "box_id": "18",
+          "status": "EXTRA",
+          "error_probability": 0.57,
+          "impact_weight": 1.0,
+          "original": {
+            "category": "car",
+            "coordinates": [
+              0.71,
+              0.52,
+              0.9,
+              0.73
+            ],
+            "confidence": null
+          },
+          "predicted": null,
+          "description": "Tín hiệu đối sánh IoU tự động (EXTRA)"
+        }
+      ]
+    },
+    {
+      "image_id": "08993d00-386a4ee4",
+      "image_path": "images/08993d00-386a4ee4.jpg",
+      "width": 1280,
+      "height": 720,
+      "original_order": 10,
+      "risk_score": 0.555,
+      "safety_score": 1.35,
+      "calibrated_probability": null,
+      "metadata": {
+        "weather": "dusk",
+        "risk_rank": 11,
+        "safety_rank": 8,
+        "annotator_note": "Đã gán nhãn lượt 1 theo quy chuẩn BDD100K v2.1.",
+        "reviewed": false
+      },
+      "boxes": [
+        {
+          "box_id": "16",
+          "status": "LOOSE",
+          "error_probability": 0.45,
+          "impact_weight": 3.0,
+          "original": {
+            "category": "motor",
+            "coordinates": [
+              0.39,
+              0.5,
+              0.49,
+              0.75
+            ],
+            "confidence": null
+          },
+          "predicted": {
+            "category": "motor",
+            "coordinates": [
+              0.41,
+              0.51,
+              0.48,
+              0.74
+            ],
+            "confidence": 0.55
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (LOOSE)"
+        }
+      ]
+    },
+    {
+      "image_id": "0b2d2767-190dc204",
+      "image_path": "images/0b2d2767-190dc204.jpg",
+      "width": 1280,
+      "height": 720,
+      "original_order": 11,
+      "risk_score": 0.52,
+      "safety_score": 0.66,
+      "calibrated_probability": null,
+      "metadata": {
+        "weather": "clear",
+        "risk_rank": 12,
+        "safety_rank": 15,
+        "annotator_note": "Đã gán nhãn lượt 1 theo quy chuẩn BDD100K v2.1.",
+        "reviewed": false
+      },
+      "boxes": [
+        {
+          "box_id": "9",
+          "status": "CLASS",
+          "error_probability": 0.51,
+          "impact_weight": 1.0,
+          "original": {
+            "category": "traffic sign",
+            "coordinates": [
+              0.62,
+              0.19,
+              0.68,
+              0.29
+            ],
+            "confidence": null
+          },
+          "predicted": {
+            "category": "traffic light",
+            "coordinates": [
+              0.62,
+              0.19,
+              0.68,
+              0.29
+            ],
+            "confidence": 0.61
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (CLASS)"
+        }
+      ]
+    },
+    {
+      "image_id": "0cbda188-5dc57888",
+      "image_path": "images/0cbda188-5dc57888.jpg",
+      "width": 1280,
+      "height": 720,
+      "original_order": 12,
+      "risk_score": 0.49,
+      "safety_score": 0.61,
+      "calibrated_probability": null,
+      "metadata": {
+        "weather": "overcast",
+        "risk_rank": 13,
+        "safety_rank": 16,
+        "annotator_note": "Đã gán nhãn lượt 1 theo quy chuẩn BDD100K v2.1.",
+        "reviewed": false
+      },
+      "boxes": [
+        {
+          "box_id": "4",
+          "status": "LOOSE",
+          "error_probability": 0.48,
+          "impact_weight": 1.0,
+          "original": {
+            "category": "truck",
+            "coordinates": [
+              0.14,
+              0.32,
+              0.47,
+              0.71
+            ],
+            "confidence": null
+          },
+          "predicted": {
+            "category": "truck",
+            "coordinates": [
+              0.17,
+              0.34,
+              0.45,
+              0.69
+            ],
+            "confidence": 0.58
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (LOOSE)"
+        }
+      ]
+    },
+    {
+      "image_id": "0b247132-ca64ae4c",
+      "image_path": "images/0b247132-ca64ae4c.jpg",
+      "width": 1280,
+      "height": 720,
+      "original_order": 13,
+      "risk_score": 0.46,
+      "safety_score": 1.14,
+      "calibrated_probability": null,
+      "metadata": {
+        "weather": "night",
+        "risk_rank": 14,
+        "safety_rank": 9,
+        "annotator_note": "Đã gán nhãn lượt 1 theo quy chuẩn BDD100K v2.1.",
+        "reviewed": false
+      },
+      "boxes": [
+        {
+          "box_id": "22",
+          "status": "MISSING",
+          "error_probability": 0.38,
+          "impact_weight": 3.0,
+          "original": null,
+          "predicted": {
+            "category": "person",
+            "coordinates": [
+              0.55,
+              0.49,
+              0.6,
+              0.74
+            ],
+            "confidence": 0.48
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (MISSING)"
+        }
+      ]
+    },
+    {
+      "image_id": "0d4268d5-fd470129",
+      "image_path": "images/0d4268d5-fd470129.jpg",
+      "width": 1280,
+      "height": 720,
+      "original_order": 14,
+      "risk_score": 0.43,
+      "safety_score": 0.53,
+      "calibrated_probability": null,
+      "metadata": {
+        "weather": "clear",
+        "risk_rank": 15,
+        "safety_rank": 17,
+        "annotator_note": "Đã gán nhãn lượt 1 theo quy chuẩn BDD100K v2.1.",
+        "reviewed": false
+      },
+      "boxes": [
+        {
+          "box_id": "6",
+          "status": "EXTRA",
+          "error_probability": 0.42,
+          "impact_weight": 1.0,
+          "original": {
+            "category": "train",
+            "coordinates": [
+              0.05,
+              0.28,
+              0.4,
+              0.6
+            ],
+            "confidence": null
+          },
+          "predicted": null,
+          "description": "Tín hiệu đối sánh IoU tự động (EXTRA)"
+        }
+      ]
+    },
+    {
+      "image_id": "0acc0c71-fb703219",
+      "image_path": "images/0acc0c71-fb703219.jpg",
+      "width": 1280,
+      "height": 720,
+      "original_order": 15,
+      "risk_score": 0.395,
+      "safety_score": 1.02,
+      "calibrated_probability": null,
+      "metadata": {
+        "weather": "rain",
+        "risk_rank": 16,
+        "safety_rank": 10,
+        "annotator_note": "Đã gán nhãn lượt 1 theo quy chuẩn BDD100K v2.1.",
+        "reviewed": false
+      },
+      "boxes": [
+        {
+          "box_id": "13",
+          "status": "CLASS",
+          "error_probability": 0.34,
+          "impact_weight": 3.0,
+          "original": {
+            "category": "bike",
+            "coordinates": [
+              0.28,
+              0.53,
+              0.37,
+              0.75
+            ],
+            "confidence": null
+          },
+          "predicted": {
+            "category": "motor",
+            "coordinates": [
+              0.28,
+              0.53,
+              0.37,
+              0.75
+            ],
+            "confidence": 0.44
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (CLASS)"
+        }
+      ]
+    },
+    {
+      "image_id": "0c3bef37-6b979c98",
+      "image_path": "images/0c3bef37-6b979c98.jpg",
+      "width": 1280,
+      "height": 720,
+      "original_order": 16,
+      "risk_score": 0.365,
+      "safety_score": 0.45,
+      "calibrated_probability": null,
+      "metadata": {
+        "weather": "clear",
+        "risk_rank": 17,
+        "safety_rank": 18,
+        "annotator_note": "Đã gán nhãn lượt 1 theo quy chuẩn BDD100K v2.1.",
+        "reviewed": false
+      },
+      "boxes": [
+        {
+          "box_id": "8",
+          "status": "LOOSE",
+          "error_probability": 0.35,
+          "impact_weight": 1.0,
+          "original": {
+            "category": "car",
+            "coordinates": [
+              0.44,
+              0.48,
+              0.64,
+              0.68
+            ],
+            "confidence": null
+          },
+          "predicted": {
+            "category": "car",
+            "coordinates": [
+              0.46,
+              0.49,
+              0.63,
+              0.67
+            ],
+            "confidence": 0.45
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (LOOSE)"
+        }
+      ]
+    },
+    {
+      "image_id": "072a5b71-834669b4",
+      "image_path": "images/072a5b71-834669b4.jpg",
+      "width": 1280,
+      "height": 720,
+      "original_order": 17,
+      "risk_score": 0.34,
+      "safety_score": 0.41,
+      "calibrated_probability": null,
+      "metadata": {
+        "weather": "clear",
+        "risk_rank": 18,
+        "safety_rank": 19,
+        "annotator_note": "Đã gán nhãn lượt 1 theo quy chuẩn BDD100K v2.1.",
+        "reviewed": false
+      },
+      "boxes": [
+        {
+          "box_id": "3",
+          "status": "OK",
+          "error_probability": 0.04,
+          "impact_weight": 1.0,
+          "original": {
+            "category": "car",
+            "coordinates": [
+              0.22,
+              0.45,
+              0.46,
+              0.7
+            ],
+            "confidence": null
+          },
+          "predicted": {
+            "category": "car",
+            "coordinates": [
+              0.22,
+              0.45,
+              0.46,
+              0.7
+            ],
+            "confidence": 0.14
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (OK)"
+        }
+      ]
+    },
+    {
+      "image_id": "0953d649-90719966",
+      "image_path": "images/0953d649-90719966.jpg",
+      "width": 1280,
+      "height": 720,
+      "original_order": 18,
+      "risk_score": 0.315,
+      "safety_score": 2.73,
+      "calibrated_probability": null,
+      "metadata": {
+        "weather": "night",
+        "risk_rank": 19,
+        "safety_rank": 1,
+        "annotator_note": "Đã gán nhãn lượt 1 theo quy chuẩn BDD100K v2.1.",
+        "reviewed": false
+      },
+      "boxes": [
+        {
+          "box_id": "3",
+          "status": "MISSING",
+          "error_probability": 0.91,
+          "impact_weight": 3.0,
+          "original": null,
+          "predicted": {
+            "category": "person",
+            "coordinates": [
+              0.47,
+              0.44,
+              0.56,
+              0.81
+            ],
+            "confidence": 0.98
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (MISSING)"
+        },
+        {
+          "box_id": "1",
+          "status": "OK",
+          "error_probability": 0.02,
+          "impact_weight": 1.0,
+          "original": {
+            "category": "car",
+            "coordinates": [
+              0.11,
+              0.48,
+              0.35,
+              0.74
+            ],
+            "confidence": null
+          },
+          "predicted": {
+            "category": "car",
+            "coordinates": [
+              0.11,
+              0.48,
+              0.35,
+              0.74
+            ],
+            "confidence": 0.12
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (OK)"
+        }
+      ]
+    },
+    {
+      "image_id": "08d9a193-ba903e94",
+      "image_path": "images/08d9a193-ba903e94.jpg",
+      "width": 1280,
+      "height": 720,
+      "original_order": 19,
+      "risk_score": 0.18,
+      "safety_score": 0.21,
+      "calibrated_probability": null,
+      "metadata": {
+        "weather": "clear",
+        "risk_rank": 20,
+        "safety_rank": 20,
+        "annotator_note": "Đã gán nhãn lượt 1 theo quy chuẩn BDD100K v2.1.",
+        "reviewed": false
+      },
+      "boxes": [
+        {
+          "box_id": "1",
+          "status": "OK",
+          "error_probability": 0.01,
+          "impact_weight": 1.0,
+          "original": {
+            "category": "car",
+            "coordinates": [
+              0.3,
+              0.46,
+              0.54,
+              0.7
+            ],
+            "confidence": null
+          },
+          "predicted": {
+            "category": "car",
+            "coordinates": [
+              0.3,
+              0.46,
+              0.54,
+              0.7
+            ],
+            "confidence": 0.11
+          },
+          "description": "Tín hiệu đối sánh IoU tự động (OK)"
+        }
+      ]
+    }
+  ]
+}
